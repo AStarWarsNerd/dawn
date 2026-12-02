@@ -1547,7 +1547,7 @@ a.product__text {
   gap: 5px;
 }
 
-.product-customizable-field #custom_text {
+.product-customizable-field input[type='text'] {
   height: 50px;
   font-size: 20px;
   padding: 0 15px;

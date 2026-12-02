@@ -8,6 +8,34 @@
   {% endunless %}
 {% endunless %}
 
+{% if product.tags contains 'InsertText' %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const customInsertText = document.getElementById('custom-insert-text');
+
+      function toggleCustomInsert() {
+        const fieldset = document.querySelector('fieldset.product-form__input:has(input[name^="With Customization"])');
+
+        if (!fieldset || !customInsertText) return;
+
+        const radios = fieldset.querySelectorAll('input[type="radio"]');
+
+        customInsertText.style.display = radios[1]?.checked ? 'flex' : 'none';
+      }
+
+      // Listen for changes, including dynamically replaced radio buttons
+      document.addEventListener('change', function (event) {
+        if (event.target.matches('input[type="radio"][name^="With Customization"]')) {
+          toggleCustomInsert();
+        }
+      });
+
+      // Initial visibility
+      toggleCustomInsert();
+    });
+  </script>
+{% endif %}
+
 <product-info
   id="MainProduct-{{ section.id }}"
   class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}"
@@ -292,6 +320,34 @@
                       placeholder="Enter text here"
                       maxlength="100"
                       required
+                      form="{{ product_form_id }}"
+                    >
+                  </div>
+                {% elsif product.tags contains 'InsertText' -%}
+                  <div id="custom-insert-text" class="product-customizable-field">
+                    <label for="custom_text_line_1">Custom Insert Text</label>
+                    <input
+                      type="text"
+                      id="custom_text_line_1"
+                      name="properties[Custom Text Line 1]"
+                      placeholder="Line 1 (Max 6 characters)"
+                      maxlength="6"
+                      form="{{ product_form_id }}"
+                    >
+                    <input
+                      type="text"
+                      id="custom_text_line_2"
+                      name="properties[Custom Text Line 2]"
+                      placeholder="Line 2 (Max 8 characters)"
+                      maxlength="8"
+                      form="{{ product_form_id }}"
+                    >
+                    <input
+                      type="text"
+                      id="custom_text_line_3"
+                      name="properties[Custom Text Line 3]"
+                      placeholder="Line 3 (Max 5 characters)"
+                      maxlength="5"
                       form="{{ product_form_id }}"
                     >
                   </div>
