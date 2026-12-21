@@ -1,0 +1,422 @@
+{{ 'hex-image-content.css' | asset_url | stylesheet_tag }}
+
+{%- assign id = '#shopify-section-' | append: section.id -%}
+
+<style>
+  {{ id }} .hex-image-content-container {
+      background-color: {{ section.settings.background_color }};
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  {{ id }} .hex-image-content {
+      display: flex;
+  }
+  {% if section.settings.image_alignment == "left" %}
+    {{ id }} .hex-image-content {
+      flex-direction: row;
+    }
+    {{ id }} .hex-image-content .text-content-container {
+        margin-left: -10%
+    }
+  {% else %}
+    {{ id }} .hex-image-content {
+      flex-direction: row-reverse;
+    }
+    {{ id }} .hex-image-content .text-content-container {
+        margin-right: -10%
+    }
+  {% endif %}
+
+  {{ id }} .hex-image-content h2 {
+      color: {{ section.settings.heading_color }};
+  }
+  {{ id }} .text-content-container {
+      color: {{ section.settings.text_content_color }};
+  }
+  {{ id }} .text-content-container .hex-button {
+      background-color: {{ section.settings.button_color }};
+  }
+  {{ id }} .text-content-container .hex-button:hover {
+      background-color: {{ section.settings.button_hover_color }};
+  }
+  {{ id }} .hex-image-content .image-border {
+      background-color: {{ section.settings.heading_color }};
+  }
+  {{ id }} .image-placeholder {
+      background-image: url({{ section.settings.image | image_url: width: 750 }});
+  }
+</style>
+
+<div class="hex-image-content-container">
+  <div class="page-width page-width-desktop">
+    <div class="hex-image-content">
+      <div class="image-container">
+        <div class="image-border">
+          <div class="image-placeholder"></div>
+        </div>
+      </div>
+
+      <div class="text-content-container">
+        <div class="angled-shape">
+          {% if section.settings.image_alignment == 'left' %}
+            <span class="side left"></span>
+          {% else %}
+            <span class="side right"></span>
+          {% endif %}
+
+          <div class="text-content-container-content">
+            <h2>{{ section.settings.title }}</h2>
+
+            <div class="text-content">{{ section.settings.text_content }}</div>
+
+            {% if section.settings.button_text != '' %}
+              <div class="hex-button-container">
+                <a href="{{ section.settings.button_link }}" class="hex-button">{{ section.settings.button_text }}</a>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hex Image With Content",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout settings"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 20
+    },
+    {
+      "type": "select",
+      "id": "background_color",
+      "label": "Background Color",
+      "options": [
+        {
+          "value": "#d3e9ff",
+          "label": "Light Blue"
+        },
+        {
+          "value": "#7ba8cf",
+          "label": "Medium Blue"
+        },
+        {
+          "value": "#0D528E",
+          "label": "Blue"
+        },
+        {
+          "value": "#ebcaed",
+          "label": "Light Pink"
+        },
+        {
+          "value": "#DC487F",
+          "label": "Pink"
+        },
+        {
+          "value": "#493293",
+          "label": "Purple"
+        },
+        {
+          "value": "#bfb4e1",
+          "label": "Light Purple"
+        },
+        {
+          "value": "#E57D25",
+          "label": "Orange"
+        },
+        {
+          "value": "#ffc28e",
+          "label": "Light Orange"
+        },
+        {
+          "value": "#ffffff",
+          "label": "White"
+        }
+      ],
+      "default": "#d3e9ff"
+    },
+
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "image"
+    },
+    {
+      "type": "radio",
+      "id": "image_alignment",
+      "label": "Image alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Title"
+    },
+    {
+      "type": "select",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "options": [
+        {
+          "value": "#d3e9ff",
+          "label": "Light Blue"
+        },
+        {
+          "value": "#7ba8cf",
+          "label": "Medium Blue"
+        },
+        {
+          "value": "#0D528E",
+          "label": "Blue"
+        },
+        {
+          "value": "#ebcaed",
+          "label": "Light Pink"
+        },
+        {
+          "value": "#DC487F",
+          "label": "Pink"
+        },
+        {
+          "value": "#493293",
+          "label": "Purple"
+        },
+        {
+          "value": "#bfb4e1",
+          "label": "Light Purple"
+        },
+        {
+          "value": "#E57D25",
+          "label": "Orange"
+        },
+        {
+          "value": "#ffc28e",
+          "label": "Light Orange"
+        },
+        {
+          "value": "#ffffff",
+          "label": "White"
+        }
+      ],
+      "default": "#E57D25"
+    },
+
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "richtext",
+      "id": "text_content",
+      "label": "Text Content"
+    },
+    {
+      "type": "select",
+      "id": "text_content_color",
+      "label": "Text Color",
+      "options": [
+        {
+          "value": "#d3e9ff",
+          "label": "Light Blue"
+        },
+        {
+          "value": "#7ba8cf",
+          "label": "Medium Blue"
+        },
+        {
+          "value": "#0D528E",
+          "label": "Blue"
+        },
+        {
+          "value": "#ebcaed",
+          "label": "Light Pink"
+        },
+        {
+          "value": "#DC487F",
+          "label": "Pink"
+        },
+        {
+          "value": "#493293",
+          "label": "Purple"
+        },
+        {
+          "value": "#bfb4e1",
+          "label": "Light Purple"
+        },
+        {
+          "value": "#E57D25",
+          "label": "Orange"
+        },
+        {
+          "value": "#ffc28e",
+          "label": "Light Orange"
+        },
+        {
+          "value": "#ffffff",
+          "label": "White"
+        }
+      ],
+      "default": "#E57D25"
+    },
+
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "select",
+      "id": "button_color",
+      "label": "Button Color",
+      "options": [
+        {
+          "value": "#d3e9ff",
+          "label": "Light Blue"
+        },
+        {
+          "value": "#7ba8cf",
+          "label": "Medium Blue"
+        },
+        {
+          "value": "#0D528E",
+          "label": "Blue"
+        },
+        {
+          "value": "#ebcaed",
+          "label": "Light Pink"
+        },
+        {
+          "value": "#DC487F",
+          "label": "Pink"
+        },
+        {
+          "value": "#493293",
+          "label": "Purple"
+        },
+        {
+          "value": "#bfb4e1",
+          "label": "Light Purple"
+        },
+        {
+          "value": "#E57D25",
+          "label": "Orange"
+        },
+        {
+          "value": "#ffc28e",
+          "label": "Light Orange"
+        },
+        {
+          "value": "#ffffff",
+          "label": "White"
+        }
+      ],
+      "default": "#0D528E"
+    },
+    {
+      "type": "select",
+      "id": "button_hover_color",
+      "label": "Button Hover Color",
+      "options": [
+        {
+          "value": "#d3e9ff",
+          "label": "Light Blue"
+        },
+        {
+          "value": "#7ba8cf",
+          "label": "Medium Blue"
+        },
+        {
+          "value": "#0D528E",
+          "label": "Blue"
+        },
+        {
+          "value": "#ebcaed",
+          "label": "Light Pink"
+        },
+        {
+          "value": "#DC487F",
+          "label": "Pink"
+        },
+        {
+          "value": "#493293",
+          "label": "Purple"
+        },
+        {
+          "value": "#bfb4e1",
+          "label": "Light Purple"
+        },
+        {
+          "value": "#E57D25",
+          "label": "Orange"
+        },
+        {
+          "value": "#ffc28e",
+          "label": "Light Orange"
+        },
+        {
+          "value": "#ffffff",
+          "label": "White"
+        }
+      ],
+      "default": "#E57D25"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hex Image With Content"
+    }
+  ]
+}
+{% endschema %}
